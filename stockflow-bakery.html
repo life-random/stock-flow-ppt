@@ -64,10 +64,18 @@ figcaption{margin-top:10px;color:var(--muted);font-size:17px;font-weight:700}
 .login-branches::before{content:"";position:absolute;top:-14px;left:calc((100% - 30px)/4);right:calc((100% - 30px)/4);border-top:2px solid var(--line)}
 .login-route{position:relative}
 .login-route::before{content:"";position:absolute;bottom:100%;left:50%;height:14px;border-left:2px solid var(--line)}
-.login-route h3{padding:10px 16px;border:1px solid var(--line);border-radius:5px 5px 0 0;background:var(--soft);color:var(--rust-dark);text-align:center;font-size:24px}
-.login-route thead th{background:transparent;font-size:16px;color:var(--muted)}
-.login-route tbody th,.login-route td{font-size:20px}
-.login-route th,.login-route td{padding:9px 12px}
+.login-route{--route-accent:var(--rust-dark);--route-tint:#f4dfc9}
+.login-route:has(#employee-login){--route-accent:#3e5b4d;--route-tint:#e6eddb}
+.login-route h3{position:relative;width:max-content;margin:0 auto;padding:9px 21px;border-radius:5px;background:var(--route-accent);color:#fff8ed;text-align:center;font-size:24px}
+.login-route h3::after{content:"";position:absolute;top:100%;left:50%;height:15px;border-left:2px solid var(--line)}
+.login-paths{position:relative;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.login-paths::before{content:"";position:absolute;top:-14px;left:calc((100% - 28px)/6);right:calc((100% - 28px)/6);border-top:2px solid var(--line)}
+.login-paths li{position:relative;min-width:0;text-align:center}
+.login-paths li::before{content:"";position:absolute;bottom:100%;left:50%;height:14px;border-left:2px solid var(--line)}
+.login-condition,.login-destination{display:grid;place-items:center;padding:8px 6px;border-radius:5px;line-height:1.3}
+.login-condition{min-height:62px;border:1px solid var(--line);background:#fff9ee;font-size:18px;font-weight:700}
+.login-destination{position:relative;min-height:49px;margin-top:26px;border:1px solid var(--route-accent);background:var(--route-tint);color:var(--route-accent);font-size:21px}
+.login-destination::before{content:"";position:absolute;bottom:100%;left:50%;width:10px;height:25px;transform:translateX(-50%);background:var(--route-accent);clip-path:polygon(40% 0,60% 0,60% 73%,100% 73%,50% 100%,0 73%,40% 73%)}
 .query-comparison .slide-main{margin-top:23px}
 .query-flows{display:grid;gap:9px;margin-bottom:16px}
 .query-flow{display:grid;grid-template-columns:111px minmax(0,1fr);gap:17px;align-items:stretch;--query-accent:#934b33;--query-tint:#f5dfcc}
@@ -198,25 +206,19 @@ dialog::backdrop{background:#1d130fdd}
     <div class="login-branches">
       <section class="login-route" aria-labelledby="owner-login">
         <h3 id="owner-login">점주 로그인</h3>
-        <table aria-labelledby="owner-login">
-          <thead><tr><th scope="col">조건</th><th scope="col">이동 화면</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">첫 설정 미완료</th><td>첫 설정</td></tr>
-            <tr><th scope="row">설정 완료 · 복수 점포</th><td>점포 선택</td></tr>
-            <tr><th scope="row">설정 완료 · 단일 점포</th><td>대시보드</td></tr>
-          </tbody>
-        </table>
+        <ul class="login-paths" aria-labelledby="owner-login">
+          <li><span class="login-condition">첫 설정 미완료</span><strong class="login-destination">첫 설정</strong></li>
+          <li><span class="login-condition">설정 완료 · 복수 점포</span><strong class="login-destination">점포 선택</strong></li>
+          <li><span class="login-condition">설정 완료 · 단일 점포</span><strong class="login-destination">대시보드</strong></li>
+        </ul>
       </section>
       <section class="login-route" aria-labelledby="employee-login">
         <h3 id="employee-login">직원 로그인</h3>
-        <table aria-labelledby="employee-login">
-          <thead><tr><th scope="col">조건</th><th scope="col">이동 화면</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">대시보드 권한 있음</th><td>대시보드</td></tr>
-            <tr><th scope="row">이용권 만료</th><td>접근 차단 안내</td></tr>
-            <tr><th scope="row">대시보드 권한 없음</th><td>직원 업무</td></tr>
-          </tbody>
-        </table>
+        <ul class="login-paths" aria-labelledby="employee-login">
+          <li><span class="login-condition">대시보드 권한 있음</span><strong class="login-destination">대시보드</strong></li>
+          <li><span class="login-condition">이용권 만료</span><strong class="login-destination">접근 차단 안내</strong></li>
+          <li><span class="login-condition">대시보드 권한 없음</span><strong class="login-destination">직원 업무</strong></li>
+        </ul>
       </section>
     </div>
   </figure>
