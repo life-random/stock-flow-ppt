@@ -171,6 +171,7 @@ dialog::backdrop{background:#1d130fdd}
 .closing-notes>div{display:grid;grid-template-columns:315px 1fr;gap:24px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
 .closing-notes dt{font-size:27px;font-weight:800;letter-spacing:-.045em;color:var(--rust-dark)}
 .closing-notes dd{font-size:23px;color:var(--muted);margin:0}
+.closing-notes dd strong{color:var(--rust-dark)}
 </style>
 </head>
 <body>
@@ -297,15 +298,15 @@ dialog::backdrop{background:#1d130fdd}
   </div>
 </section>
 <section class="slide closing" id="slide-7" aria-labelledby="title-7" hidden>
-  <header class="slide-head"><h2 id="title-7">검증과 예외 상황 대응</h2><p class="lead">테스트 시연 2~3분</p></header>
+  <header class="slide-head"><h2 id="title-7">검증과 예외 상황 대응</h2><p class="lead">시연 배정 2분 30초 · 두 테스트 실측 합계 약 38~63초</p></header>
   <dl class="slide-main closing-notes">
     <div>
       <dt>점포 선택 · 1분</dt>
-      <dd>목록이 먼저 보일 때 방향키로 점포를 선택합니다.<br>Three.js가 준비되면 같은 점포가 3D 화면에 표시됩니다.</dd>
+      <dd>로딩 중 고른 점포가 3D에 그대로 표시되고, WASD 탐색과 Enter 진입도 확인했습니다. <strong>실측 7.5초</strong></dd>
     </div>
     <div>
       <dt>이메일 발송 · 1분 30초</dt>
-      <dd>즉시 발송과 예약 복구가 같은 메일을 처리하도록 실행합니다.<br>Mock 메일 발송 1회와 DB 상태 SENT·시도 1회를 확인합니다.</dd>
+      <dd>동시 실행 2회 모두 통과 · <strong>Mock 발송 호출 1회</strong> · DB SENT, 시도 1회<br><strong>Gradle 첫 실행 55초 · 재실행 30초</strong></dd>
     </div>
     <div>
       <dt>추가 구현</dt>
