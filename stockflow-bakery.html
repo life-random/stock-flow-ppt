@@ -104,21 +104,23 @@ td:last-child{color:var(--rust-dark);font-weight:800}
 .store-demo-options strong{display:block;margin-bottom:4px;color:var(--rust-dark);font-size:21px}
 .store-demo-keys{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:17px;color:var(--muted)}
 .store-demo-keys span{margin:0 6px;color:var(--rust)}
-.stock-alert-flow{display:grid;grid-template-columns:1fr 272px 1fr;align-items:stretch}
-.stock-alert-flow h3{margin-bottom:14px;color:var(--rust-dark);font-size:25px}
-.stock-alert-flow ul{display:grid;gap:12px;padding:0;list-style:none}
-.stock-alert-flow li{min-height:115px;padding:13px 17px;border:1px solid var(--line);border-radius:6px;background:#fff9ee}
-.stock-alert-flow li strong,.stock-alert-flow li span{display:block}
-.stock-alert-flow li strong{color:var(--rust-dark);font-size:23px}
-.stock-alert-flow li span{margin-top:4px;font-size:20px;line-height:1.4}
-.stock-alert-flow .alert-channels h3,.stock-alert-flow .alert-channels li strong{color:#34533e}
-.stock-alert-flow .alert-channels li{border-color:#839581;background:#e6eddb}
-.alert-record{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;gap:8px;padding-top:42px;text-align:center}
-.alert-record strong{padding:14px 6px;border-radius:6px;background:var(--rust-dark);color:#fff8ed;font-size:23px}
-.alert-arrow{height:12px;background:var(--rust);clip-path:polygon(0 38%,75% 38%,75% 0,100% 50%,75% 100%,75% 62%,0 62%)}
-.alert-record .alert-arrow:last-child{background:#3d614d}
-.alert-example{position:relative;z-index:1;margin-top:24px;padding:13px 16px;border-top:1px solid var(--line);background:#f5e7d4;color:var(--muted);font-size:20px}
-.alert-example strong{margin-right:11px;color:var(--rust-dark)}
+.stock-alert-flow{display:grid;grid-template-columns:minmax(0,1.18fr) 48px minmax(0,1fr);gap:10px 12px;margin-top:23px}
+.stock-alert-flow dt,.stock-alert-flow dd{margin:0}
+.stock-alert-flow section{padding:13px 17px;border:1px solid var(--line);border-radius:6px;background:#fff9ee}
+.stock-alert-flow h3{margin-bottom:7px;color:var(--rust-dark);font-size:24px}
+.stock-alert-flow dl{display:grid;gap:4px}
+.stock-alert-flow dl>div{display:grid;grid-template-columns:116px 1fr;gap:8px;line-height:1.4}
+.stock-alert-flow dt{font-weight:800}
+.stock-alert-flow dt,.stock-alert-flow dd,.alert-expiry>p{font-size:19px;line-height:1.4}
+.stock-alert-flow .alert-destination{grid-column:3;border-color:#839581;background:#e6eddb}
+.stock-alert-flow .alert-destination h3{color:#34533e}
+.alert-column-label{color:var(--muted);font-size:18px;font-weight:800}
+.alert-column-label:last-of-type{grid-column:3}
+.alert-arrow{align-self:center;height:12px;background:var(--rust);clip-path:polygon(0 38%,75% 38%,75% 0,100% 50%,75% 100%,75% 62%,0 62%)}
+.expiry-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none;margin-top:10px;padding:0}
+.expiry-days li{padding:4px 8px;border-radius:4px;background:#f4dfc9;text-align:center;color:var(--rust-dark);font-size:21px;font-weight:800}
+.alert-example{position:relative;z-index:1;margin-top:15px;padding:9px 14px;border-top:1px solid var(--line);background:#f5e7d4;color:var(--muted);font-size:18px}
+.alert-example strong{margin-right:10px;color:var(--rust-dark)}
 .account .split{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .account .shot{max-height:330px}
 .account figcaption{margin-bottom:12px;margin-top:0;font-size:22px}
@@ -190,7 +192,7 @@ dialog::backdrop{background:#1d130fdd}
       <p class="subtitle">담당 영역</p>
       <ul class="agenda">
         <li>점포 선택과 첫 설정</li><li>점주 계정 관리</li>
-        <li>재고 알림 및 이메일 발송</li>
+        <li>재고·이용권 알림 및 이메일 발송</li>
       </ul>
       <p class="byline">최병권</p>
     </div>
@@ -251,29 +253,40 @@ dialog::backdrop{background:#1d130fdd}
   </div>
 </section>
 <section class="slide stock-notifications" id="slide-6" aria-labelledby="title-6" hidden>
-  <header class="slide-head"><p class="eyebrow">재고 알림</p><h2 id="title-6">재고 알림 및 이메일 발송</h2></header>
+  <header class="slide-head"><p class="eyebrow">알림 기능</p><h2 id="title-6">재고·이용권 알림 및 이메일 발송</h2></header>
   <div class="slide-main stock-alert-flow">
-    <section class="alert-triggers" aria-labelledby="alert-trigger-title">
-      <h3 id="alert-trigger-title">언제 생기나요?</h3>
-      <ul>
-        <li><strong>즉시 알림</strong><span>재고가 부족·과잉 상태로 바뀌면</span></li>
-        <li><strong>예약 재알림</strong><span>같은 상태가 이어지면 다음 날부터 점포가 정한 시각에</span></li>
-      </ul>
+    <p class="alert-column-label">알림이 생기는 시점</p>
+    <p class="alert-column-label">점주에게 전달되는 곳</p>
+    <section aria-labelledby="stock-alert-title">
+      <h3 id="stock-alert-title">재고 알림</h3>
+      <dl>
+        <div><dt>즉시 알림</dt><dd>재고가 부족·과잉 상태로 바뀔 때</dd></div>
+        <div><dt>예약 재알림</dt><dd>같은 상태가 이어지면 다음 날부터 점포가 정한 시각에</dd></div>
+      </dl>
     </section>
-    <div class="alert-record">
-      <span aria-hidden="true" class="alert-arrow"></span>
-      <strong>재고 알림 생성</strong>
-      <span aria-hidden="true" class="alert-arrow"></span>
-    </div>
-    <section class="alert-channels" aria-labelledby="alert-channel-title">
-      <h3 id="alert-channel-title">어디서 확인하나요?</h3>
-      <ul>
-        <li><strong>앱 상단 알림</strong><span>헤더 알림을 켜면 종 아이콘에서 확인</span></li>
-        <li><strong>점주 이메일</strong><span>이메일 수신을 켜면 알림 저장이 확정된 뒤 발송</span></li>
-      </ul>
+    <span class="alert-arrow" aria-hidden="true"></span>
+    <section class="alert-destination" aria-labelledby="stock-delivery-title">
+      <h3 id="stock-delivery-title">앱 상단 알림 · 점주 이메일</h3>
+      <dl>
+        <div><dt>앱 상단</dt><dd>헤더 알림을 켜면 종 아이콘에 표시</dd></div>
+        <div><dt>이메일</dt><dd>이메일 수신을 켜면 저장 확정 후 발송</dd></div>
+      </dl>
+    </section>
+    <section class="alert-expiry" aria-labelledby="expiry-alert-title">
+      <h3 id="expiry-alert-title">이용권 만료 알림</h3>
+      <p>점주의 최종 이용권 만료일 기준</p>
+      <ol class="expiry-days"><li>7일 전</li><li>3일 전</li><li>1일 전</li></ol>
+    </section>
+    <span class="alert-arrow" aria-hidden="true"></span>
+    <section class="alert-destination" aria-labelledby="expiry-delivery-title">
+      <h3 id="expiry-delivery-title">앱 상단 알림 · 점주 이메일</h3>
+      <dl>
+        <div><dt>앱 상단</dt><dd>종 아이콘에서 만료 예정 알림 확인</dd></div>
+        <div><dt>이메일</dt><dd>각 알림이 저장된 뒤 만료 안내 발송</dd></div>
+      </dl>
     </section>
   </div>
-  <p class="alert-example"><strong>빵 재고 예시</strong> 부족 기준이 5개일 때 재고가 6개에서 4개로 줄면 즉시 알림이 생기고, 다음 날 예약 시각에도 5개 미만이면 다시 알립니다.</p>
+  <p class="alert-example"><strong>빵 재고 예시</strong> 부족 기준이 5개일 때 6개에서 4개로 줄면 즉시 알림, 다음 날 예약 시각에도 5개 미만이면 재알림</p>
 </section>
 <section class="slide query-comparison" id="slide-7" aria-labelledby="title-7" hidden>
   <header class="slide-head"><p class="eyebrow">공통 인가</p><h2 id="title-7">동시 조회 오류 개선</h2><p class="lead">권한 검사를 먼저 실행하고, 검사에 쓴 DB 연결을 반환한 뒤 재고를 조회합니다.</p></header>
