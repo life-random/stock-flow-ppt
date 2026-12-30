@@ -31,7 +31,6 @@ p,li,dd{line-height:1.55}
 .folio{position:absolute;bottom:40px;left:68px;right:68px;display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:13px}
 .slide-main{margin-top:32px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
-.callout{padding:17px 22px;border-left:4px solid var(--rust);background:var(--soft);font-size:22px;font-weight:700}
 figure{min-width:0}
 figcaption{margin-top:10px;color:var(--muted);font-size:17px;font-weight:700}
 .shot{display:block;max-width:100%;max-height:100%;object-fit:contain}
@@ -103,14 +102,26 @@ td:last-child{color:var(--rust-dark);font-weight:800}
 .account .split{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .account .shot{max-height:330px}
 .account figcaption{margin-bottom:12px;margin-top:0;font-size:22px}
-.mail .lead{max-width:1000px}
-.process{list-style:none;counter-reset:step;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:35px}
-.process li{counter-increment:step;border-top:2px solid var(--rust);padding-top:14px;position:relative}
-.process li::before{content:"0" counter(step);color:var(--rust);font:19px Georgia,serif}
-.process h3{margin:7px 0;font-size:28px}
-.process p{font-size:21px}
-.mail .callout{margin-top:26px}
-.mail .callout p{font-size:18px;font-weight:500;margin-top:4px}
+.mail .slide-main{margin-top:22px}
+.mail-commit{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 0;text-align:center;color:var(--muted);font-size:19px;font-weight:700}
+.mail-commit span{padding:0 9px;color:var(--rust)}
+.mail-flow{max-width:820px;margin:15px auto 0}
+.mail-flow-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.mail-flow-pair::before{content:"";position:absolute;left:calc((100% - 40px)/4);right:calc((100% - 40px)/4);border-top:2px solid var(--line)}
+.mail-flow-pair p{position:relative;text-align:center;border:1px solid var(--line);border-radius:5px;padding:6px 10px}
+.mail-actors::before{top:calc(100% + 11px)}
+.mail-actors p{background:#fff9ee;font-size:21px;font-weight:800}
+.mail-actors p::after,.mail-outcomes p::before,.mail-claim::before,.mail-claim::after{content:"";position:absolute;left:50%;height:12px;border-left:2px solid var(--line)}
+.mail-actors p::after,.mail-claim::after{top:100%}
+.mail-claim::before,.mail-outcomes p::before{bottom:100%}
+.mail-claim{position:relative;width:max-content;max-width:100%;margin:24px auto;padding:7px 24px;border-radius:5px;background:var(--rust-dark);color:#fff8ed;text-align:center;font-weight:800;font-size:22px}
+.mail-outcomes::before{bottom:calc(100% + 11px)}
+.mail-outcomes span,.mail-outcomes strong{display:block}
+.mail-outcomes span{font-size:17px;font-weight:700}
+.mail-outcomes strong{font-size:24px;line-height:1.3}
+.mail-outcomes .mail-sends{border-color:#64806a;background:#e6eddb;color:#34533e}
+.mail-skips{background:var(--soft);color:var(--muted)}
+.mail-flow figcaption{margin-top:13px;text-align:center;font-size:20px;color:var(--rust-dark)}
 .controls{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 14px;color:#faead7}
 .controls button,.dialog-close{border:1px solid #9b7968;border-radius:7px;background:#3a2a22;color:#fff2de;padding:7px 13px;min-height:38px}
 .controls button:hover,.dialog-close:hover{background:#563b2c}
@@ -271,13 +282,22 @@ dialog::backdrop{background:#1d130fdd}
   </div>
 </section>
 <section class="slide mail" id="slide-9" aria-labelledby="title-9" hidden>
-  <header class="slide-head"><p class="eyebrow">재고 알림</p><h2 id="title-9">재고 알림 중복 발송 방지</h2><p class="lead">출고 저장이 취소된 뒤에도 메일이 남으면 점주가 잘못된 재고 정보로 발주할 수 있습니다.</p></header>
-  <ol class="slide-main process">
-    <li><h3>재고·알림 저장</h3><p>재고 변동과 알림 기록을 한 트랜잭션으로 저장합니다.</p></li>
-    <li><h3>저장 확정</h3><p>트랜잭션 커밋이 끝난 뒤 메일 발송 절차를 시작합니다.</p></li>
-    <li><h3>메일 발송</h3><p>발송 대기 건을 먼저 확보한 작업만 메일을 발송합니다.</p></li>
-  </ol>
-  <div class="callout"><strong>동시 처리에도 발송 호출 1회</strong><p>즉시 발송과 예약 복구 작업이 같은 알림을 동시에 처리하는 상황을 통합 테스트로 검증했습니다.</p></div>
+  <header class="slide-head"><p class="eyebrow">재고 알림</p><h2 id="title-9">재고 알림 중복 발송 방지</h2><p class="lead">먼저 발송 대기 건을 확보한 작업만 메일을 보냅니다.</p></header>
+  <div class="slide-main">
+    <p class="mail-commit">재고 변동과 알림 기록을 한 트랜잭션으로 저장 <span aria-hidden="true">→</span> 커밋 후 발송 절차 시작</p>
+    <figure class="mail-flow" aria-labelledby="mail-flow-caption">
+      <div class="mail-flow-pair mail-actors">
+        <p>즉시 발송 작업</p>
+        <p>예약 복구 작업</p>
+      </div>
+      <p class="mail-claim">같은 발송 대기 건 확보 시도</p>
+      <div class="mail-flow-pair mail-outcomes">
+        <p class="mail-sends"><span>확보한 작업</span><strong>메일 발송 호출</strong></p>
+        <p class="mail-skips"><span>이미 다른 작업이 확보</span><strong>발송 건너뜀</strong></p>
+      </div>
+      <figcaption id="mail-flow-caption">두 작업의 동시 처리 통합 테스트에서 발송 호출 1회 확인</figcaption>
+    </figure>
+  </div>
 </section>
 <section class="slide closing" id="slide-10" aria-labelledby="title-10" hidden>
   <header class="slide-head"><h2 id="title-10">검증과 예외 상황 대응</h2></header>
