@@ -71,14 +71,18 @@ figcaption{margin-top:10px;color:var(--muted);font-size:17px;font-weight:700}
 .login-condition{min-height:62px;border:1px solid var(--line);background:#fff9ee;font-size:18px;font-weight:700}
 .login-destination{position:relative;min-height:49px;margin-top:26px;border:1px solid var(--route-accent);background:var(--route-tint);color:var(--route-accent);font-size:21px}
 .login-destination::before{content:"";position:absolute;bottom:100%;left:50%;width:10px;height:25px;transform:translateX(-50%);background:var(--route-accent);clip-path:polygon(40% 0,60% 0,60% 73%,100% 73%,50% 100%,0 73%,40% 73%)}
+.query-comparison h2{font-size:46px}
 .query-comparison .slide-main{margin-top:23px}
 .query-flows{display:grid;gap:9px;margin-bottom:16px}
 .query-flow{display:grid;grid-template-columns:111px minmax(0,1fr);gap:17px;align-items:stretch;--query-accent:#934b33;--query-tint:#f5dfcc}
 .query-flow-after{--query-accent:#3d614d;--query-tint:#e6eddb}
 .query-flow h3{display:grid;place-items:center;border-radius:5px;background:var(--query-accent);color:#fffaf1;font-size:20px;letter-spacing:-.04em}
-.query-flow ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
-.query-flow li{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:.27em;min-height:50px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:#fff9ee;text-align:center;font-size:20px;line-height:1.35}
+.query-flow ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px}
+.query-flow li{position:relative;display:grid;place-content:center;gap:3px;min-height:88px;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:#fff9ee;text-align:center;font-size:20px;line-height:1.35}
 .query-flow li:nth-child(2){background:var(--query-tint);border-color:var(--query-accent)}
+.query-flow li:last-child{background:var(--query-accent);color:#fffaf1;border-color:var(--query-accent)}
+.query-flow li:last-child strong{color:inherit}
+.query-flow li span{font-size:17px}
 .query-flow strong{color:var(--query-accent)}
 .query-flow li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:24px;height:8px;background:var(--query-accent);transform:translateY(-50%);clip-path:polygon(0 38%,70% 38%,70% 0,100% 50%,70% 100%,70% 62%,0 62%)}
 .query-comparison th,.query-comparison td{padding:6px 11px;font-size:18px}
@@ -295,32 +299,32 @@ dialog::backdrop{background:#1d130fdd}
   <p class="alert-example"><strong>빵 재고 예시</strong> 부족 기준이 5개일 때 6개에서 4개로 줄면 즉시 알림, 다음 날 예약 시각에도 5개 미만이면 재알림</p>
 </section>
 <section class="slide query-comparison" id="slide-7" aria-labelledby="title-7" hidden>
-  <header class="slide-head"><p class="eyebrow">공통 인가</p><h2 id="title-7">동시 조회 오류 개선</h2><p class="lead">권한 검사를 먼저 실행하고, 검사에 쓴 DB 연결을 반환한 뒤 재고를 조회합니다.</p></header>
+  <header class="slide-head"><p class="eyebrow">공통 인가</p><h2 id="title-7">품목별 현재고 동시 조회에서 발생한 커넥션 풀 고갈 해결</h2><p class="lead">품목 20개를 API 요청 20건으로 동시 조회 · HikariCP 연결 5개</p></header>
   <div class="slide-main">
     <div class="query-flows" role="group" aria-label="수정 전후 DB 연결 처리 순서">
       <div class="query-flow query-flow-before">
         <h3 id="query-before">수정 전</h3>
         <ol aria-labelledby="query-before">
-          <li>재고 조회용 DB 연결 확보</li>
-          <li><strong>연결을 잡은 채</strong> 권한 검사 요청</li>
-          <li>추가 DB 연결 대기</li>
+          <li>현재고 조회 시작<span>먼저 온 요청 5건</span></li>
+          <li><strong>연결 5개 모두 점유</strong><span>조회 연결을 계속 보유</span></li>
+          <li>권한 검사에 추가 연결 필요<span>남은 연결 0개 → 대기</span></li>
+          <li><strong>2건 성공</strong><span>18건 HTTP 500</span></li>
         </ol>
       </div>
       <div class="query-flow query-flow-after">
         <h3 id="query-after">수정 후</h3>
         <ol aria-labelledby="query-after">
-          <li>권한 검사 먼저 실행</li>
-          <li><strong>검사에 쓴 DB 연결 반환</strong></li>
-          <li>재고 조회 시작</li>
+          <li>권한 검사 먼저 실행<span>검사용 연결 1개 사용</span></li>
+          <li><strong>검사용 연결 반환</strong><span>권한 검사 종료</span></li>
+          <li>현재고 조회 시작<span>조회용 연결 1개 사용</span></li>
+          <li><strong>20건 성공</strong><span>HTTP 500 없음</span></li>
         </ol>
       </div>
     </div>
-    <table aria-label="공통 인가 수정 전후 조회 결과">
+    <table aria-label="현재고 조회 수정 전후 추가 측정 결과">
       <thead><tr><th scope="col">측정 항목</th><th scope="col">수정 전</th><th scope="col">수정 후</th></tr></thead>
       <tbody>
         <tr><th scope="row">순차 조회 성공</th><td>20건</td><td>20건</td></tr>
-        <tr><th scope="row">동시 조회 성공</th><td>2건</td><td>20건</td></tr>
-        <tr class="query-key-metric"><th scope="row">동시 조회 HTTP 500 오류</th><td>18건</td><td>0건</td></tr>
         <tr><th scope="row">시작 250ms 뒤 연결 대기</th><td>20건</td><td>0건</td></tr>
         <tr class="query-key-metric"><th scope="row">동시 조회 전체 완료</th><td>30,155ms</td><td>263ms</td></tr>
       </tbody>
