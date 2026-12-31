@@ -2,15 +2,15 @@
 
 StockFlow에서 최병권이 구현한 기능과 트러블슈팅을 담은 빵집 테마 HTML 발표자료입니다. **8장 · 발표 5분 · 서비스 시연 약 2분**으로 구성했습니다.
 
-- [HTML 발표자료](https://life-random.github.io/stock-flow-ppt/stockflow-bakery.html?v=89ff3a6)
-- [슬라이드별 발표 대본과 서비스 시연 순서](https://life-random.github.io/stock-flow-ppt/stockflow-speaker-notes.html?v=2min-demo)
+- [HTML 발표자료](https://life-random.github.io/stock-flow-ppt/stockflow-bakery.html?v=cover-intro)
+- [슬라이드별 발표 대본과 서비스 시연 순서](https://life-random.github.io/stock-flow-ppt/stockflow-speaker-notes.html?v=cover-intro)
 - [StockFlow 원본 프로젝트 저장소](https://github.com/heebaek200/stockflow.git)
 
 ## 발표 구성
 
 | 슬라이드 | 기여와 사용 기술 | 시간 |
 | --- | --- | --- |
-| 1. 담당 영역 | 점포 운영, 알림, 트러블슈팅 소개 | 0:20 |
+| 1. 담당 영역 | 점포 운영과 첫 설정, 재고·이용권 알림과 이메일 소개 | 0:20 |
 | 2. 로그인 후 이동과 첫 설정 | 점주·직원 로그인 분기와 실제 첫 설정 화면. 완료한 단계 표시와 진행 상태 저장 | 0:45 |
 | 3. 3D 화면과 목록에서 점포 선택 | React에서 점포 선택 상태를 공유해 Three.js 로딩 중 입력을 유지. 라이트·다크 모드 및 키보드·스와이프 탐색 | 0:40 |
 | 4. 재고·이용권 알림 및 이메일 발송 | 재고 상태 변화 즉시 알림, Spring 스케줄러로 재고 재알림과 이용권 만료 7일·3일·1일 전 알림 생성 | 0:45 |
