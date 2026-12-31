@@ -3,7 +3,7 @@
 StockFlow에서 최병권이 구현한 기능과 트러블슈팅을 담은 빵집 테마 HTML 발표자료입니다. **8장 · 발표 5분 · 서비스 시연 2~3분**으로 구성했습니다.
 
 - [HTML 발표자료](https://life-random.github.io/stock-flow-ppt/stockflow-bakery.html?v=89ff3a6)
-- [슬라이드별 발표 대본과 서비스 시연 순서](stockflow-speaker-notes.md)
+- [슬라이드별 발표 대본과 서비스 시연 순서](https://life-random.github.io/stock-flow-ppt/stockflow-speaker-notes.html?v=89ff3a6)
 - [StockFlow 원본 프로젝트 저장소](https://github.com/heebaek200/stockflow.git)
 
 ## 발표 구성
