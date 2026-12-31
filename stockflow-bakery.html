@@ -295,7 +295,7 @@ dialog::backdrop{background:#1d130fdd}
         <ol aria-labelledby="query-before">
           <li>조회 트랜잭션 시작<span>먼저 온 5건이 연결 확보</span></li>
           <li><strong>연결 5개 모두 점유</strong><span class="pool-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>권한 검사에 두 번째 연결 필요<span>조회용 연결을 잡은 채 대기</span></li>
+          <li>권한 검사에 두 번째 연결 필요<span>기존 연결을 잡은 채 추가 연결을 기다림 (Pool-locking)</span></li>
           <li><strong>2건 성공</strong><span>18건 HTTP 500</span></li>
         </ol>
       </div>
